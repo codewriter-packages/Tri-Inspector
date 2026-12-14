@@ -8,8 +8,12 @@ namespace TriInspector.VisualElements
         public TriBuiltInPropertyVisualElement(TriProperty property, SerializedProperty serializedProperty)
             : base(serializedProperty)
         {
+            Property = property;
+
             this.AutoSyncLabelFromProperty(property);
             this.BindProperty(serializedProperty);
         }
+
+        public TriProperty Property { get; }
     }
 }

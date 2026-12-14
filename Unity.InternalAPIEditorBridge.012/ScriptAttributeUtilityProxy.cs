@@ -1,4 +1,5 @@
-﻿using UnityEditor;
+﻿using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -24,6 +25,9 @@ namespace TriInspectorUnityInternalBridge
 
         // ReSharper disable once InconsistentNaming
         public bool hasPropertyDrawer => _handler.hasPropertyDrawer;
+
+        // ReSharper disable once InconsistentNaming
+        public IReadOnlyList<DecoratorDrawer> decoratorDrawers => _handler.decoratorDrawers;
 
         public void SetPreferredLabel(string label)
         {
