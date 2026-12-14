@@ -3,11 +3,16 @@ using UnityEngine.UIElements;
 
 namespace TriInspector.Drawers
 {
-    [RegisterTriAttributeDrawer(8900)]
+    [RegisterTriAttributeDrawer(TriDrawerOrder.Inspector)]
     public class HeaderDrawer : TriAttributeDrawer<HeaderAttribute>
     {
         public override VisualElement CreateVisualElement(TriProperty property, VisualElement next)
         {
+            if (property.TryGetSerializedProperty(out _))
+            {
+                return next;
+            }
+
             return new TriHeader(next, Attribute);
         }
 
