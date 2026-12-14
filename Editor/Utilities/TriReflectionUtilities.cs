@@ -50,7 +50,7 @@ namespace TriInspector.Utilities
                     set.Add(typeof(Quaternion));
                     set.Add(typeof(PropertyName));
 
-#if UNITY_6000_6
+#if UNITY_6000_6_OR_NEWER
                     var getSerializableType = typeof(MakeSerializableAttribute).GetMethod("GetSerializableType",
                         BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
