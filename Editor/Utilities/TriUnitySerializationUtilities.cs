@@ -89,7 +89,7 @@ namespace TriInspector.Utilities
 
                 if (genericType == typeof(Dictionary<,>))
                 {
-#if UNITY_6000_6
+#if UNITY_6000_6_OR_NEWER
                     return hasSerializeField && !isCollectionElement;
 #else
                     return false;
